@@ -1,0 +1,57 @@
+Hello Wendy,
+
+I searched up WSL in the start Menu and waited a bit for it load. you can "cd" into the GitHub directory and then "cd" in the jenkins directory. 
+
+I installed Maven but the version was too old. I had to manually install version 3.9.11 using the below commands:
+wget https://dlcdn.apache.org/maven/maven-3/3.9.11/binaries/apache-maven-3.9.11-bin.tar.gz
+tar -xzf apache-maven-3.9.11-bin.tar.gz
+sudo mv apache-maven-3.9.11 /opt/maven
+
+changed the paths:
+export MAVEN_HOME=/opt/maven
+export PATH=$MAVEN_HOME/bin:$PATH
+
+reloaded:
+source ~/.bashrc
+mvn -v   # Should show Maven 3.9.x
+
+I also updated java to version 17 -- I won't bore you with the details but it seemed pretty straight forward. (from GitHub copilot)
+
+I then built jenkins with this command: mvn clean install -DskipTests
+
+Results:
+
+[INFO] Reactor Summary for Jenkins main module 2.526-SNAPSHOT:
+[INFO]
+[INFO] Jenkins main module ................................ SUCCESS [03:55 min]
+[INFO] Jenkins BOM ........................................ SUCCESS [  0.149 s]
+[INFO] Internal SPI for WebSocket ......................... SUCCESS [ 58.117 s]
+[INFO] Jetty 12 (EE 9) implementation for WebSocket ....... SUCCESS [ 12.174 s]
+[INFO] Jenkins cli ........................................ SUCCESS [01:34 min]
+[INFO] Jenkins core ....................................... SUCCESS [03:04 min]
+[INFO] Jenkins war ........................................ SUCCESS [01:25 min]
+[INFO] Tests for Jenkins core ............................. SUCCESS [02:41 min]
+[INFO] Jenkins coverage ................................... SUCCESS [ 15.191 s]
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  14:07 min
+[INFO] Finished at: 2025-08-28T14:47:48-04:00
+[INFO] ------------------------------------------------------------------------
+
+I then ran jenkins with this command: java -jar war\target\jenkins.war
+
+I saw this success message: 2025-08-28 18:51:58.090+0000 [id=69]    INFO    hudson.util.Retrier#start: Performed the action check updates server successfully at the attempt #1
+
+I think that means that the server is running successfully.
+
+You can find the UI: http://localhost:8080/
+
+I used the auto-generated password in the beginning just for setup: fd5b9dab0b4044cba043be893464fa6b
+
+I installed all the recommended plugins.
+
+the username is: admin
+and the password: laptop password
+
+
